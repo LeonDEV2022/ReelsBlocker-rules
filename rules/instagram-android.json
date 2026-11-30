@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "rulesVersion": "2026.11.30-1",
+  "packageName": "com.instagram.android",
+  "minAppVersionCode": 1,
+  "notes": "Built from public accessibility dumps and selector code of Instagram 451-456 (Sep-Nov 2026), every id checked against the resource table of IG 454.0.0.54.77. The FIRST id of each matcher is the canonical one (the e2e test harness recreates it). See rules/ANDROID_RULES.md.",
+  "coverColorDark": "#0C1014",
+  "coverColorLight": "#FFFFFF",
+  "matchers": {
+    "tabBar": { "ids": ["tab_bar"] },
+    "reelsTab": { "ids": ["clips_tab"], "minTopFraction": 0.7 },
+    "homeTab": { "ids": ["feed_tab"], "minTopFraction": 0.7 },
+    "directTab": { "ids": ["direct_tab"], "minTopFraction": 0.7 },
+    "searchTab": { "ids": ["search_tab"], "minTopFraction": 0.7 },
+    "profileTab": { "ids": ["profile_tab"], "minTopFraction": 0.7 },
+    "tabIcon": { "ids": ["tab_icon"] },
+
+    "reelsViewer": {
+      "ids": ["root_clips_layout", "clips_viewer_container", "clips_swipe_refresh_container", "clips_linear_layout_container"],
+      "minWidthFraction": 0.45,
+      "minHeightFraction": 0.45
+    },
+    "reelsPager": { "ids": ["clips_viewer_view_pager"], "minWidthFraction": 0.45, "minHeightFraction": 0.45 },
+    "reelItem": {
+      "ids": ["clips_media_component", "clips_single_media_component", "clips_item_overlay_component", "clips_video_container", "clips_viewer_video_layout"]
+    },
+    "reelAuthor": { "ids": ["clips_author_username"] },
+    "reelActionBar": { "ids": ["clips_viewer_action_bar", "clips_viewer_action_bar_title_container"] },
+    "reelFooter": {
+      "ids": ["clips_footer_mask_container", "reply_bar_container_and_title", "comment_composer_inner_layout", "clips_attached_scrubber_container"]
+    },
+    "reelsTabFeedMarkers": {
+      "ids": ["action_bar_tab_layout"],
+      "descriptions": ["Create a reel", "Crear un reel", "Créer un reel", "Criar um reel", "Crea un reel"]
+    },
+
+    "dmReelSender": { "ids": ["sender_username_or_fullname", "sender_timestamp", "clips_sent_by", "sender_profile_pic"] },
+    "dmReelReplyBar": { "ids": ["reply_bar_edittext", "reply_bar_container", "reply_bar_container_scroll_view", "reply_bar_container_and_title"] },
+    "dmReelSuggested": { "ids": ["suggested_title", "send_cta"] },
+
+    "directThread": {
+      "ids": ["row_thread_composer_edittext", "thread_view_root", "thread_fragment_container", "direct_thread_header", "message_composer_bar"]
+    },
+    "directInbox": { "ids": ["direct_inbox_action_bar", "inbox_refreshable_thread_list_recyclerview"] },
+
+    "feedScreen": { "ids": ["main_feed_action_bar", "sticky_header_list", "title_logo"] },
+    "feedList": { "ids": ["android:id/list", "sticky_header_list"] },
+    "feedReel": {
+      "descriptionPrefixes": [
+        "Reel by ",
+        "Suggested Reel by ",
+        "Sponsored Reel by ",
+        "Reel de ",
+        "Reel sugerido de ",
+        "Reel sugerido por ",
+        "Reel patrocinado de ",
+        "Reel par ",
+        "Reel suggéré de ",
+        "Reel di ",
+        "Reel von "
+      ]
+    },
+    "suggestedReels": {
+      "ids": ["clips_header_title", "netego_carousel_title", "reel_netego_suggested_clips_title"],
+      "texts": ["Suggested reels", "Reels sugeridos", "Reels suggérés", "Reels sugeridos para ti", "Reels para ti"]
+    },
+
+    "exploreActionBar": { "ids": ["explore_action_bar", "explore_action_bar_container"] },
+    "exploreGrid": { "ids": ["layout_recyclerview_parent_container", "recycler_view"] },
+    "exploreCell": { "ids": ["image_preview", "grid_card_layout_container"] },
+    "searchBar": { "ids": ["action_bar_search_edit_text", "action_bar_search_hints_text_layout"] },
+    "searchResults": {
+      "ids": ["row_search_user_container", "search_tab_bar_layout", "tabbed_pager", "row_search_keyword_title", "fixed_tabbar_view", "row_search_user_username"]
+    },
+
+    "storiesViewer": {
+      "ids": ["reel_viewer_root", "reel_viewer_media_container", "reel_viewer_header", "reel_viewer_progress_bar", "reel_viewer_media_layout"]
+    },
+    "profileScreen": {
+      "ids": ["profile_header_container", "row_profile_header", "profile_viewpager", "profile_tabs_container", "user_detail_fragment"]
+    },
+    "bottomSheet": {
+      "ids": [
+        "bottom_sheet_container",
+        "bottom_sheet_container_view",
+        "bottom_sheet_drag_handle_frame",
+        "layout_comment_thread_edittext_multiline",
+        "direct_private_share_container_view",
+        "action_sheet_container",
+        "context_menu"
+      ]
+    }
+  },
+  "windowHints": {
+    "dmReelActivities": ["com.instagram.modal.TransparentModalActivity"],
+    "modalActivities": ["com.instagram.modal.ModalActivity", "com.instagram.modal.TransparentBackgroundModalActivity"],
+    "mainActivities": ["com.instagram.mainactivity.InstagramMainActivity", "com.instagram.android.activity.MainTabActivity"]
+  },
+  "tuning": {
+    "dmEntryWindowMs": 5000,
+    "positioningGraceMs": 400,
+    "dmSessionGraceMs": 1500,
+    "snapBackMaxAttempts": 2,
+    "actionCooldownMs": 700,
+    "maxBackAttempts": 2,
+    "viewerMinAreaFraction": 0.45,
+    "exploreMinCells": 3,
+    "coverHoldMs": 350,
+    "viewerShieldMaxMs": 2500,
+    "maxAncestorDepth": 10,
+    "minSwipeDeltaDp": 48
+  },
+  "features": {
+    "hideReelsTab": true,
+    "blockReelsViewer": true,
+    "dmScrollLock": true,
+    "touchGuard": true,
+    "viewerShield": true,
+    "hideFeedReels": true,
+    "hideExplore": true
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "rulesVersion": "2026.11.30-3",
+  "notes": "instagram.com (mobile web in iOS Safari / WKWebView, desktop as fallback). Selectors use hrefs, ARIA, data-* attributes and structure only - never obfuscated class names. See rules/WEB_RULES.md.",
+  "routes": {
+    "home": "^/$",
+    "reelsFeed": "^/reels/?$",
+    "reelsCollection": "^/reels/(audio|tags|trending|remix|create|explore)(/|$)",
+    "reelsCode": "^/reels/([A-Za-z0-9_-]{5,})/?$",
+    "reelPermalink": "^/(?:(?!share/)[A-Za-z0-9._]{1,30}/)?reel/([A-Za-z0-9_-]{5,})/?",
+    "post": "^/(?:(?!share/)[A-Za-z0-9._]{1,30}/)?p/([A-Za-z0-9_-]+)/?",
+    "tv": "^/tv/([A-Za-z0-9_-]+)/?",
+    "explore": "^/explore/?$",
+    "exploreSearch": "^/explore/search/?$",
+    "exploreKeyword": "^/explore/search/keyword(/|$)",
+    "exploreOther": "^/explore/(tags|locations|people)(/|$)",
+    "direct": "^/direct(/|$)",
+    "directThread": "^/direct/t/[^/]+/?",
+    "profileReels": "^/[A-Za-z0-9._]{1,30}/reels/?$",
+    "stories": "^/stories/",
+    "auth": "^/(?:accounts/(?:login|logout|signup|emailsignup|password/reset|onetap|confirm_email|suspended|disabled)|challenge|auth_platform|two_factor|onetap|oauth)(/|$)",
+    "share": "^/share/",
+    "profile": "^/(?!(?:about|accounts|ads|api|auth_platform|challenge|channel|create|developer|direct|emails|explore|graphql|legal|notifications|oauth|onetap|p|privacy|reel|reels|session|share|stories|terms|tv|two_factor|web)(?:/|$))([A-Za-z0-9._]{1,30})/?$"
+  },
+  "css": {
+    "reelsNav": [
+      "a[href=\"/reels/\"]",
+      "a[href=\"https://www.instagram.com/reels/\"]",
+      "div:has(> span:only-child > div:only-child > a[href=\"/reels/\"]:only-child)",
+      "span[aria-describedby^=\"_r_\"]:has(a[href=\"/reels/\"])",
+      "a:has(svg[aria-label=\"Reels\"])",
+      "div[role=\"button\"]:has(svg[aria-label=\"Reels\"])"
+    ],
+    "feedReels": [
+      "article:has(a[href*=\"/reel/\"])",
+      "article:has(a[href^=\"/reels/\"]:not([href=\"/reels/\"]):not([href^=\"/reels/audio/\"]):not([href^=\"/reels/tags/\"]):not([href^=\"/reels/trending/\"]):not([href^=\"/reels/remix/\"]):not([href^=\"/reels/create/\"]):not([href^=\"/reels/explore/\"]))"
+    ],
+    "exploreGrid": [
+      "main a[href^=\"/p/\"]",
+      "main a[href*=\"/reel/\"]",
+      "main a[href^=\"/reels/\"]",
+      "a[href^=\"/explore/people\"]"
+    ],
+    "dmReelSuggested": [
+      "[data-reel-type]:not([data-reel-type=\"reshared\"])",
+      "div:has(> div > [data-reel-type=\"reshared\"] video) > :not(:has([data-reel-type=\"reshared\"]))"
+    ],
+    "dmReelScroller": [
+      "div:has(> div > [data-reel-type=\"reshared\"] video)"
+    ],
+    "postExtraArticles": [
+      "main article ~ article"
+    ],
+    "profileReelsTab": [
+      "a[href$=\"/reels/\"][role=\"tab\"]"
+    ]
+  },
+  "selectors": {
+    "dmReelItem": "[data-reel-type]",
+    "dmReelAllowedItem": "[data-reel-type=\"reshared\"]",
+    "dmReelBadge": "svg[aria-label=\"Clip\"], svg[aria-label=\"Clip de reel\"], svg[aria-label=\"Reel\"]",
+    "dmMessageCard": "[id^=\"double_tappable_id.\"], div[role=\"group\"]",
+    "feedArticle": "article",
+    "followButton": "button, [role=\"button\"]",
+    "searchInput": "input[type=\"search\"], input[aria-label=\"Search input\"], input[aria-label=\"Search Input\"], input[aria-label=\"Buscar entrada\"], input[placeholder=\"Search\"], input[placeholder=\"Buscar\"]",
+    "dialog": "[role=\"dialog\"]",
+    "closeControls": "svg[aria-label=\"Back\"], svg[aria-label=\"Close\"], svg[aria-label=\"Volver\"], svg[aria-label=\"Cerrar\"], div[role=\"button\"][aria-label=\"Close\"], div[role=\"button\"][aria-label=\"Cerrar\"]",
+    "appLinks": "a[href^=\"instagram://\"], a[href^=\"intent:\"], a[href*=\"applink.instagram.com\"], a[href*=\"apps.apple.com\"], a[href*=\"itunes.apple.com\"], a[href*=\"play.google.com/store/apps/details?id=com.instagram.android\"]",
+    "dmReelBadgePathPrefix": "M22.942 7.464c-.062-1.36-.306-2.143-.511-2.671",
+    "navLinks": "a[href=\"/explore/\"], a[href=\"/direct/inbox/\"]",
+    "mainContainer": "main, [role=\"main\"]",
+    "postMoreLinks": "a[href*=\"/p/\"], a[href*=\"/reel/\"], a[href*=\"/reels/\"], a[href*=\"/tv/\"]"
+  },
+  "text": {
+    "suggestedReels": ["Suggested reels", "Reels sugeridos", "Reels suggérés", "Reels para ti"],
+    "suggestedBlocks": ["Suggested for you", "Sugerencias para ti", "Suggested posts", "Publicaciones sugeridas"],
+    "followButtons": ["Follow", "Follow back", "Seguir", "Seguir también"],
+    "openInApp": [
+      "use the app",
+      "use app",
+      "open the app",
+      "open app",
+      "open in app",
+      "open in instagram",
+      "open instagram",
+      "get the app",
+      "get app",
+      "switch to the app",
+      "usar la app",
+      "abrir la app",
+      "abrir en la app",
+      "abrir instagram",
+      "obtener la app",
+      "descargar la app"
+    ]
+  },
+  "behavior": {
+    "redirectHomeToFollowing": true,
+    "redirectExploreToSearch": true,
+    "rewriteDmReelLinksToPost": true,
+    "maxRedirectsPerWindow": 3,
+    "redirectWindowMs": 15000,
+    "urlPollMs": 300,
+    "dmClickWindowMs": 4000,
+    "viewportVideoTopFraction": 0.1,
+    "viewportVideoBottomFraction": 0.9,
+    "viewportVideoMinWidthFraction": 0.5,
+    "hiddenReelPlaceholderPx": 56,
+    "touchCancelThresholdPx": 4,
+    "healthGraceMs": 5000,
+    "feedTrailingHiddenStop": 10,
+    "maxNavClimb": 4,
+    "blockedBackFallbackMs": 700,
+    "minPassIntervalMs": 100
+  },
+  "features": {
+    "hideReelsNav": true,
+    "hideFeedReels": true,
+    "hideExplore": true,
+    "blockReelsFeed": true,
+    "dmReelLock": true,
+    "hideOpenInApp": true
+  }
+}
